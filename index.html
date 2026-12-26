@@ -135,7 +135,7 @@ dd.bos { font-weight: 400; color: var(--yazi) }
     const baska = q.baska ? secenek(q.baska[0], 'baska') + kutu(q, `${q.id}-yaz`, `aria-label="${esc(q.baska[1])}" hidden`, q.baska[1]) : ''
     return `<fieldset ${tarif}><legend>${esc(q.soru)}</legend>${ipucu}<div class="secenekler${q.ikili ? ' ikili' : ''}">${q.secenek.map((ad, i) => ad === BASKA ? baska : secenek(ad, i)).join('')}${q.secenek.includes(BASKA) ? '' : baska}</div></fieldset>`
   }
-  $('form').innerHTML = bolumler.map(([baslik, s], i) => `<section hidden><h1 class="genis" tabindex="-1">${esc(baslik)}</h1>${i ? '' : '<p>Bilmediğinizi boş bırakın. Yarım kalırsa bu telefonda kaldığınız yerden sürer.</p>'}${s.map(cizSoru).join('')}
+  $('form').innerHTML = bolumler.map(([baslik, s], i) => `<section hidden><h1 class="genis" tabindex="-1">${esc(baslik)}</h1>${i ? '' : '<p>Bilmediğinizi boş bırakın. Yanlış yere dokunursanız yeniden dokunun, seçim kalkar.</p>'}${s.map(cizSoru).join('')}
     <div class="dugmeler">${i ? '<button type="button" class="dugme ikincil" data-geri>Geri</button>' : ''}<button class="dugme">${i === SON - 1 ? 'Bitir' : 'Devam'}</button></div></section>`).join('') + `
     <section hidden><h1 class="genis" tabindex="-1">Son adım: gönderin</h1>
       <p>${alici ? 'Yeşil düğmeye dokunun. WhatsApp açılınca Gönder’e basın.' : 'Yeşil düğmeye dokunun. WhatsApp açılınca bu formu size gönderen kişiyi seçip Gönder’e basın.'}</p>
@@ -187,7 +187,14 @@ dd.bos { font-weight: 400; color: var(--yazi) }
   const git = (n) => { history.pushState({ adim: n }, ''); goster(n) }
 
   $('form').addEventListener('submit', (e) => { e.preventDefault(); if (adim < SON) git(adim + 1) })
-  $('form').addEventListener('click', (e) => { if (e.target.closest('[data-geri]')) git(adim === SON ? 0 : adim - 1) })
+  // Tek seçimli soruda da seçim kaldırılabilir: seçili olana yeniden dokununca boşalır
+  const secili = {}
+  $('form').addEventListener('click', (e) => {
+    if (e.target.closest('[data-geri]')) return git(adim === SON ? 0 : adim - 1)
+    const { type, name, id } = e.target
+    if (type !== 'radio') return
+    if (secili[name] === id) { e.target.checked = false; secili[name] = ''; digerleriniAc(); sakla() } else secili[name] = id
+  })
   $('form').addEventListener('input', (e) => {
     const { type, name, value, checked, id } = e.target
     if (type === 'checkbox' && checked) for (const o of document.getElementsByName(name)) if ((value === HICBIRI) !== (o.value === HICBIRI)) o.checked = false
@@ -206,6 +213,7 @@ dd.bos { font-weight: 400; color: var(--yazi) }
     for (const e of alanlar) { const d = eski?.deger?.[e.id]; if (typeof d === 'boolean') e.checked = d; else if (typeof d === 'string') e.value = d }
     adim = Number.isInteger(eski?.adim) ? eski.adim : 0
   } catch { /* kayıt yok ya da bozuk: boş formla başlar */ }
+  for (const e of alanlar) if (e.type === 'radio' && e.checked) secili[e.name] = e.id
   digerleriniAc()
   history.replaceState({ adim }, '')
   goster(adim, false)
