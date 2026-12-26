@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Sayfa hiçbir yere veri göndermez: ağ bağlantısı ve form gönderimi kapalıdır. Cevaplar WhatsApp'a sahibinin dokunuşuyla gider. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#141a38">
+<title>Mağaza bilgi formu | Net Optik Premium</title>
+<meta name="description" content="5 kısa bölüm. Çoğu tek dokunuş, bilmediğinizi boş bırakın.">
+<meta property="og:title" content="Mağaza bilgi formu">
+<meta property="og:description" content="5 kısa bölüm. Çoğu tek dokunuş, bilmediğinizi boş bırakın.">
+<meta property="og:image" content="https://next-yazilim.github.io/net-optik-form/kapak.png">
+<meta property="og:locale" content="tr_TR">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23141a38'/%3E%3Cpath d='M9 53V15l24 34V15M33 53V15h7.500a10 10 0 0 1 0 20H33' fill='none' stroke='%23e6c98f' stroke-width='4.4'/%3E%3C/svg%3E">
+<style>
+@font-face { font-family: Archivo; src: url(archivo.woff2) format('woff2'); font-weight: 300 700; font-stretch: 100% 125%; font-display: swap }
+:root { color-scheme: light; --gece: #141a38; --murekkep: #12172e; --yazi: #434860; --pirinc: #e6c98f; --pirinc-koyu: #7c5a1e; --cizgi: #8b8878; --kagit: #fff; --kum: #f6f2ea }
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--kagit); color: var(--murekkep); font: 1.0625rem/1.5 Archivo, system-ui, sans-serif; overflow-wrap: break-word }
+.genis { font-stretch: 125% }
+header { background: var(--gece); color: #fff; padding: 20px 20px 26px }
+header > div, main { max-width: 34rem; margin-inline: auto }
+.marka { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.marka b { font-weight: 500; letter-spacing: .12em; font-size: .9375rem }
+.marka span { color: var(--pirinc); font-size: .9375rem }
+/* İlerleme çubuğu: her bölümde çerçevenin bir parçası daha çizilir */
+.cerceve { display: block; width: min(100%, 300px); margin: 22px auto 0; fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round }
+.cerceve .iz { stroke: #ffffff2b }
+.cerceve .dolu { stroke: var(--pirinc); stroke-dasharray: 100; transition: stroke-dashoffset .6s cubic-bezier(.2, .7, .2, 1) }
+main { padding: 30px 20px 56px }
+h1 { margin: 0; font-size: 1.75rem; line-height: 1.15; font-weight: 420; outline: none }
+h1 + p { margin: 10px 0 0; color: var(--yazi) }
+fieldset { border: 0; margin: 34px 0 0; padding: 0 }
+legend, .soru { padding: 0; font-size: 1.1875rem; line-height: 1.35; font-weight: 600; display: block }
+.ipucu { margin: 6px 0 0; color: var(--yazi) }
+.secenek { display: flex; align-items: center; gap: 14px; min-height: 56px; margin-top: 10px; padding: 12px 16px; border: 1.5px solid var(--cizgi); border-radius: 4px; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+.secenek:active { background: var(--kum) }
+.secenek input { appearance: none; flex: none; width: 24px; height: 24px; margin: 0; border: 2px solid var(--cizgi); border-radius: 50%; background: var(--kagit) }
+.secenek input[type=checkbox] { border-radius: 4px }
+.secenek input:checked { border-color: var(--gece); background: var(--gece) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4.500 10.500 4 4 7-9'/%3E%3C/svg%3E") center / 16px no-repeat }
+.secenek:has(:checked) { border-color: var(--gece); box-shadow: inset 0 0 0 1px var(--gece); background: var(--kum); font-weight: 600 }
+.secenek:has(:focus-visible), .yaz:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid var(--pirinc-koyu); outline-offset: 2px }
+.ikili { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); column-gap: 10px }
+.ikili .secenek { gap: 10px; padding-inline: 12px }
+.ikili .yaz { grid-column: 1 / -1 }
+.yaz { display: block; width: 100%; min-height: 56px; margin-top: 10px; padding: 14px 16px; border: 1.5px solid var(--cizgi); border-radius: 4px; background: var(--kagit); color: inherit; font: inherit }
+textarea.yaz { min-height: 104px; resize: vertical }
+.yaz::placeholder { color: #6a6c7c; opacity: 1 }
+.dugmeler { display: flex; gap: 10px; margin-top: 38px }
+.dugme { flex: 1; min-height: 58px; padding: 12px 18px; border: 1.5px solid var(--gece); border-radius: 4px; background: var(--gece); color: #fff; font: 600 1.0625rem/1.2 Archivo, system-ui, sans-serif; text-align: center; text-decoration: none; display: grid; place-items: center; cursor: pointer; touch-action: manipulation }
+.dugme:active { opacity: .85 }
+.dugme.ikincil { background: var(--kagit); color: var(--gece) }
+.dugmeler .ikincil { flex: 0 0 auto }
+.dugme.wa { background: #0b6b4f; border-color: #0b6b4f; margin-top: 26px }
+.dugme.wa + .dugme { width: 100%; margin-top: 10px }
+#durum { min-height: 1.5em; margin: 10px 0 0; color: var(--yazi) }
+dl { margin: 30px 0 0; border-top: 1px solid #d9d4c6 }
+dl div { padding: 12px 0; border-bottom: 1px solid #d9d4c6 }
+dt { color: var(--yazi); font-size: .9375rem }
+dd { margin: 2px 0 0; font-weight: 600; white-space: pre-line }
+dd.bos { font-weight: 400; color: var(--yazi) }
+.gonderin { margin: 34px -20px 0; padding: 26px 20px; background: var(--kum) }
+.gonderin h2 { margin: 0; font-size: 1.1875rem; line-height: 1.35 }
+.gonderin ul { margin: 12px 0 0; padding-left: 1.2em }
+.gonderin li { margin-top: 6px }
+.gonderin p { margin: 14px 0 0; color: var(--yazi) }
+@media (min-width: 34rem) { .gonderin { margin-inline: 0; padding-inline: 26px } }
+@media (prefers-reduced-motion: reduce) { .cerceve .dolu { transition: none } }
+</style>
+</head>
+<body>
+<header><div>
+  <div class="marka"><b class="genis">NET OPTİK</b><span id="kacinci" aria-live="polite"></span></div>
+  <svg class="cerceve" viewBox="0 0 300 74" aria-hidden="true">
+    <path class="iz" d="M6 22 30 18Q36 8 60 8H92Q126 8 126 37T92 68H66Q34 68 34 40 34 28 30 18M126 31Q150 15 174 31M174 37Q174 8 208 8H240Q264 8 270 18 266 28 266 40 266 68 234 68H208Q174 68 174 37M270 18 294 22" />
+    <path class="dolu" pathLength="100" d="M6 22 30 18Q36 8 60 8H92Q126 8 126 37T92 68H66Q34 68 34 40 34 28 30 18" />
+    <path class="dolu" pathLength="100" d="M126 31Q150 15 174 31" />
+    <path class="dolu" pathLength="100" d="M174 37Q174 8 208 8H240Q264 8 270 18 266 28 266 40 266 68 234 68H208Q174 68 174 37" />
+    <path class="dolu" pathLength="100" d="M270 18 294 22" />
+  </svg>
+</div></header>
+<main>
+  <noscript><p>Bu form için tarayıcınızda JavaScript açık olmalı. Açamıyorsanız bize WhatsApp’tan yazın, soruları oradan soralım.</p></noscript>
+  <form id="form" novalidate autocomplete="off"></form>
+</main>
+<script>
+{
+  // Adres #905xxxxxxxxx ile biterse WhatsApp doğrudan o numarayı açar. Numara bağlantıda durur, sayfada ve depoda yazmaz.
+  const alici = /^#(\d{10,15})$/.exec(location.hash)?.[1] ?? ''
+  const tek = (id, kisa, soru, secenek, ek) => ({ id, kisa, soru, tip: 'radio', secenek, ...ek })
+  const cok = (id, kisa, soru, secenek, ek) => ({ id, kisa, soru, tip: 'checkbox', secenek, ...ek })
+  const HICBIRI = 'Hiçbiri', BASKA = '+' // + işareti "Başka" seçeneğinin listedeki yeridir
+  const bolumler = [
+    ['Mağazanız', [
+      { id: 'ad', kisa: 'Resmî ad', soru: 'Mağazanın resmî adı ne?', ipucu: 'Vergi levhasında nasıl yazıyorsa öyle.' },
+      tek('adres', 'Adres', 'Adresiniz doğru mu?', ['Doğru'], { ipucu: 'Murat Paşa Mah. Köşk Cad. Sabunhane Sok. Atasoy Apt. Altı No:8, Yakutiye / Erzurum', baska: ['Yanlış, düzelteceğim', 'Doğru adresi yazın'], uzun: true }),
+      { id: 'yil', kisa: 'Açılış yılı', soru: 'Mağaza hangi yıl açıldı?', klavye: 'numeric', uzunluk: 4 },
+    ]],
+    ['Müşteri size nasıl ulaşsın?', [
+      tek('saat', 'Çalışma saatleri', 'Mağaza hangi saatlerde açık?', ['Her gün 09:00 – 23:00', '24 saat açık'], { baska: ['Başka', 'Örnek: 09:00 – 20:00, pazar kapalı'] }),
+      tek('telefon', 'Telefon', 'Müşteriler hangi numarayı arasın?', ['0534 617 18 24'], { baska: ['Başka numara', 'Numarayı yazın'], klavye: 'tel' }),
+      tek('eposta', 'Sipariş e-postası', 'Sipariş gelince hangi e-postaya haber verelim?', ['netoptikp@gmail.com'], { baska: ['Başka e-posta', 'E-postayı yazın'], klavye: 'email' }),
+    ]],
+    ['Mağazada neler var?', [
+      cok('var', 'Mağazada var', 'Hangileri sizde var?', ['SGK anlaşması', 'Kendi cam atölyemiz', 'Ücretsiz gözlük ayarı', 'Başka şubemiz', HICBIRI], { ipucu: 'Olanların hepsine dokunun.' }),
+      cok('yetki', 'Yetkili satıcı', 'Hangi markaların yetkili satıcısısınız?', ['Ray-Ban', 'Prada', 'Burberry', 'Versace', 'Dolce & Gabbana', 'Armani', 'Silhouette', BASKA, HICBIRI], { ikili: true, ipucu: 'Yalnız elinizde belgesi olanlara dokunun.', baska: ['Başka marka', 'Markaları yazın'] }),
+    ]],
+    ['Ücretler', [
+      tek('deneme', 'Gözlük deneme randevusu', 'Gözlük deneme randevusu ücretli mi?', ['Ücretsiz', '500 ₺'], { baska: ['Başka tutar', 'Tutarı yazın'] }),
+      tek('kargo', 'Kargo ücreti', 'Kargo ücreti ne kadar olsun?', ['120 ₺, 2.500 ₺ üstü ücretsiz', 'Hep ücretsiz'], { baska: ['Başka', 'Nasıl olsun?'] }),
+      tek('degisim', 'Değişim süresi', 'Müşteri ürünü kaç gün içinde değiştirebilsin?', ['14 gün', '30 gün']),
+    ]],
+    ['Son birkaç soru', [
+      tek('kargocu', 'Kargo firması', 'Hangi kargoyla çalışıyorsunuz?', ['Yurtiçi', 'Aras', 'MNG', BASKA, 'Henüz yok'], { baska: ['Başka', 'Kargonun adını yazın'] }),
+      tek('odeme', 'İnternetten kartlı ödeme', 'İnternetten kartla ödeme almak için anlaşmanız var mı?', ['iyzico ile var', 'PayTR ile var', 'Bankamla var', 'Henüz yok', 'Bilmiyorum']),
+      tek('site', 'Şu anki sitenin girişi', 'Şu anki internet sitenizin şifresi kimde?', ['Bende', 'Siteyi yapan kişide', 'Bilmiyorum'], { ipucu: 'Şifreyi yazmayın, kimde olduğunu seçin.' }),
+      { id: 'not', kisa: 'Not', soru: 'Eklemek istediğiniz bir şey var mı?', uzun: true },
+    ]],
+  ]
+  const SON = bolumler.length, sorular = bolumler.flatMap(([, s]) => s), $ = (id) => document.getElementById(id)
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`)
+
+  const kutu = (q, id, etiket, ornek = '') => {
+    const ozellik = `class="yaz" id="${id}" ${etiket} placeholder="${esc(ornek)}" maxlength="${q.uzunluk ?? (q.uzun ? 400 : 120)}"`
+    return q.uzun ? `<textarea ${ozellik} rows="3"></textarea>` : `<input ${ozellik} type="text" ${q.klavye ? `inputmode="${q.klavye}"` : ''}>`
+  }
+  const cizSoru = (q) => {
+    const ipucu = q.ipucu ? `<p class="ipucu" id="${q.id}-ipucu">${esc(q.ipucu)}</p>` : '', tarif = q.ipucu ? `aria-describedby="${q.id}-ipucu"` : ''
+    if (!q.tip) return `<fieldset><label class="soru" for="${q.id}">${esc(q.soru)}</label>${ipucu}${kutu(q, q.id, tarif)}</fieldset>`
+    const secenek = (ad, i) => `<label class="secenek"><input type="${q.tip}" name="${q.id}" id="${q.id}-${i}" value="${esc(ad)}"><span>${esc(ad)}</span></label>`
+    const baska = q.baska ? secenek(q.baska[0], 'baska') + kutu(q, `${q.id}-yaz`, `aria-label="${esc(q.baska[1])}" hidden`, q.baska[1]) : ''
+    return `<fieldset ${tarif}><legend>${esc(q.soru)}</legend>${ipucu}<div class="secenekler${q.ikili ? ' ikili' : ''}">${q.secenek.map((ad, i) => ad === BASKA ? baska : secenek(ad, i)).join('')}${q.secenek.includes(BASKA) ? '' : baska}</div></fieldset>`
+  }
+  $('form').innerHTML = bolumler.map(([baslik, s], i) => `<section hidden><h1 class="genis" tabindex="-1">${esc(baslik)}</h1>${i ? '' : '<p>Bilmediğinizi boş bırakın. Yarım kalırsa bu telefonda kaldığınız yerden sürer.</p>'}${s.map(cizSoru).join('')}
+    <div class="dugmeler">${i ? '<button type="button" class="dugme ikincil" data-geri>Geri</button>' : ''}<button class="dugme">${i === SON - 1 ? 'Bitir' : 'Devam'}</button></div></section>`).join('') + `
+    <section hidden><h1 class="genis" tabindex="-1">Son adım: gönderin</h1>
+      <p>${alici ? 'Yeşil düğmeye dokunun. WhatsApp açılınca Gönder’e basın.' : 'Yeşil düğmeye dokunun. WhatsApp açılınca bu formu size gönderen kişiyi seçip Gönder’e basın.'}</p>
+      <a class="dugme wa" id="wa">WhatsApp ile gönder</a>
+      <button type="button" class="dugme ikincil" id="kopyala">Cevapları kopyala</button>
+      <p id="durum" role="status"></p>
+      <div class="gonderin"><h2>Aynı sohbete bunları da gönderin</h2>
+        <ul><li>Vergi levhasının fotoğrafı</li><li>Optisyenlik ruhsatının fotoğrafı</li><li>Mağazanın içinden ve dışından fotoğraflar</li><li>Satacağınız gözlüklerin listesi, varsa</li><li>Muhasebecinizin telefon numarası</li></ul>
+        <p>Şifre, kimlik ya da banka kartı göndermeyin.</p></div>
+      <dl id="ozet"></dl>
+      <div class="dugmeler"><button type="button" class="dugme ikincil" data-geri>Cevapları düzelt</button></div></section>`
+
+  const alanlar = [...$('form').querySelectorAll('input, textarea')], bolum = [...$('form').querySelectorAll('section')]
+  const cevap = (q) => {
+    if (!q.tip) return $(q.id).value.trim()
+    const secili = [...document.getElementsByName(q.id)].filter((e) => e.checked).map((e) => e.id.endsWith('-baska') ? $(`${q.id}-yaz`).value.trim() || e.value : e.value)
+    return secili.join(', ')
+  }
+  const metin = () => ['Net Optik Premium bilgi formu', ...sorular.map((q) => `*${q.kisa}:* ${cevap(q) || '-'}`)].join('\n')
+
+  const ANAHTAR = 'net-optik-form'
+  let adim = 0
+  const sakla = () => { try { localStorage.setItem(ANAHTAR, JSON.stringify({ adim, deger: Object.fromEntries(alanlar.map((e) => [e.id, e.type === 'radio' || e.type === 'checkbox' ? e.checked : e.value])) })) } catch { /* gizli sekmede kayıt olmaz, form yine çalışır */ } }
+  const digerleriniAc = () => sorular.forEach((q) => { if (q.baska) $(`${q.id}-yaz`).hidden = !$(`${q.id}-baska`).checked })
+
+  function goster(n, odak = true) {
+    adim = Math.min(Math.max(n, 0), SON)
+    bolum.forEach((b, i) => { b.hidden = i !== adim })
+    $('kacinci').textContent = adim < SON ? `${adim + 1} / ${SON}` : 'Bitti'
+    // Parçalar sırayla dolar: sol cam, köprü, sağ cam, sap
+    const oran = ((adim < SON ? adim + 1 : SON) / SON) * 100, pay = [[0, 45], [45, 10], [55, 40], [95, 5]]
+    document.querySelectorAll('.dolu').forEach((p, i) => {
+      const dolu = Math.min(Math.max((oran - pay[i][0]) / pay[i][1], 0), 1) * 100
+      p.style.strokeDashoffset = 100 - dolu
+      p.style.visibility = dolu ? 'visible' : 'hidden'
+    })
+    if (adim === SON) {
+      $('ozet').replaceChildren(...sorular.map((q) => {
+        const kap = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd'), c = cevap(q)
+        dt.textContent = q.kisa; dd.textContent = c || 'Boş bıraktınız'; dd.classList.toggle('bos', !c)
+        kap.append(dt, dd); return kap
+      }))
+      $('wa').href = `https://wa.me/${alici}?text=${encodeURIComponent(metin())}`
+      $('durum').textContent = ''
+    }
+    sakla()
+    if (odak) { scrollTo(0, 0); bolum[adim].querySelector('h1').focus({ preventScroll: true }) }
+  }
+  const git = (n) => { history.pushState({ adim: n }, ''); goster(n) }
+
+  $('form').addEventListener('submit', (e) => { e.preventDefault(); if (adim < SON) git(adim + 1) })
+  $('form').addEventListener('click', (e) => { if (e.target.closest('[data-geri]')) git(adim === SON ? 0 : adim - 1) })
+  $('form').addEventListener('input', (e) => {
+    const { type, name, value, checked, id } = e.target
+    if (type === 'checkbox' && checked) for (const o of document.getElementsByName(name)) if ((value === HICBIRI) !== (o.value === HICBIRI)) o.checked = false
+    digerleriniAc()
+    if (id.endsWith('-baska') && checked) $(id.replace('-baska', '-yaz')).focus()
+    sakla()
+  })
+  $('kopyala').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(metin()); $('durum').textContent = 'Kopyalandı. WhatsApp’ta sohbete yapıştırıp gönderin.' }
+    catch { $('durum').textContent = 'Kopyalanamadı. Yeşil düğmeyi kullanın.' }
+  })
+  addEventListener('popstate', (e) => goster(e.state?.adim ?? 0))
+
+  try {
+    const eski = JSON.parse(localStorage.getItem(ANAHTAR))
+    for (const e of alanlar) { const d = eski?.deger?.[e.id]; if (typeof d === 'boolean') e.checked = d; else if (typeof d === 'string') e.value = d }
+    adim = Number.isInteger(eski?.adim) ? eski.adim : 0
+  } catch { /* kayıt yok ya da bozuk: boş formla başlar */ }
+  digerleriniAc()
+  history.replaceState({ adim }, '')
+  goster(adim, false)
+}
+</script>
+</body>
+</html>
